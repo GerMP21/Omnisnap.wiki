@@ -1,36 +1,36 @@
-**[Home](https://github.com/GerMP21/Omnisnap/wiki)**
+**[Home](Home)**
 
 **Start**
-- [Architecture](https://github.com/GerMP21/Omnisnap/wiki/Architecture)
-- [Repository layout](https://github.com/GerMP21/Omnisnap/wiki/Repository-Layout)
-- [Glossary](https://github.com/GerMP21/Omnisnap/wiki/Glossary)
+- [Architecture](Architecture)
+- [Repository layout](Repository-Layout)
+- [Glossary](Glossary)
 
 **Contracts**
-- [Data contracts](https://github.com/GerMP21/Omnisnap/wiki/Data-Contracts)
+- [Data contracts](Data-Contracts)
 
 **Capture side**
-- [Discovery](https://github.com/GerMP21/Omnisnap/wiki/Discovery)
-- [Process management](https://github.com/GerMP21/Omnisnap/wiki/Process-Management)
-- [Drivers](https://github.com/GerMP21/Omnisnap/wiki/Drivers)
-- [Capture pipeline](https://github.com/GerMP21/Omnisnap/wiki/Capture-Pipeline)
-- [Branded browsers](https://github.com/GerMP21/Omnisnap/wiki/Branded-Browsers)
-- [Install](https://github.com/GerMP21/Omnisnap/wiki/Install)
+- [Discovery](Discovery)
+- [Process management](Process-Management)
+- [Drivers](Drivers)
+- [Capture pipeline](Capture-Pipeline)
+- [Branded browsers](Branded-Browsers)
+- [Install](Install)
 
 **Analysis side**
-- [Layout diff](https://github.com/GerMP21/Omnisnap/wiki/Layout-Diff)
-- [Appearance diff](https://github.com/GerMP21/Omnisnap/wiki/Appearance-Diff)
-- [Triage](https://github.com/GerMP21/Omnisnap/wiki/Triage)
-- [DOM audit](https://github.com/GerMP21/Omnisnap/wiki/DOM-Audit)
+- [Layout diff](Layout-Diff)
+- [Appearance diff](Appearance-Diff)
+- [Triage](Triage)
+- [DOM audit](DOM-Audit)
 
 **Output**
-- [Viewer](https://github.com/GerMP21/Omnisnap/wiki/Viewer)
-- [CLI and orchestration](https://github.com/GerMP21/Omnisnap/wiki/CLI-and-Orchestration)
-- [Merge and PR comment](https://github.com/GerMP21/Omnisnap/wiki/Merge-and-PR-Comment)
-- [GitHub Action](https://github.com/GerMP21/Omnisnap/wiki/GitHub-Action)
-- [Wrappers](https://github.com/GerMP21/Omnisnap/wiki/Wrappers)
+- [Viewer](Viewer)
+- [CLI and orchestration](CLI-and-Orchestration)
+- [Merge and PR comment](Merge-and-PR-Comment)
+- [GitHub Action](GitHub-Action)
+- [Wrappers](Wrappers)
 
 **Quality**
-- [Ground truth and the model](https://github.com/GerMP21/Omnisnap/wiki/Ground-Truth-and-the-Model)
-- [Testing and CI](https://github.com/GerMP21/Omnisnap/wiki/Testing-and-CI)
-- [Release process](https://github.com/GerMP21/Omnisnap/wiki/Release-Process)
-- [Extending Omnisnap](https://github.com/GerMP21/Omnisnap/wiki/Extending-Omnisnap)
+- [Ground truth and the model](Ground-Truth-and-the-Model)
+- [Testing and CI](Testing-and-CI)
+- [Release process](Release-Process)
+- [Extending Omnisnap](Extending-Omnisnap)

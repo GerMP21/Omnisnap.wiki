@@ -1,15 +1,15 @@
 # Viewer
 
-**Role.** `report.html`: one self-contained file that shows the results, works offline from `file://`, and loads nothing from the network. Module `viewer`, package [`internal/viewer`](https://github.com/GerMP21/Omnisnap/tree/0259ece50e0a6e652d2e5d8136bd2953171b0c38/internal/viewer).
+**Role.** `report.html`: one self-contained file that shows the results, works offline from `file://`, and loads nothing from the network. Module `viewer`, package [`internal/viewer`](https://github.com/GerMP21/Omnisnap/tree/main/internal/viewer).
 
 ## Inputs and outputs
 
-- **In:** a [`Summary`](https://github.com/GerMP21/Omnisnap/blob/0259ece50e0a6e652d2e5d8136bd2953171b0c38/internal/schema/summary.go#L14), and the screenshots, referenced by their relative paths in the bundle (never inlined: bundles reach hundreds of MB).
-- **Out:** `<bundle>/report.html`, written atomically ([`Write`](https://github.com/GerMP21/Omnisnap/blob/0259ece50e0a6e652d2e5d8136bd2953171b0c38/internal/viewer/viewer.go#L45)). `omnisnap report <bundle>` re-renders it from `summary.json`.
+- **In:** a [`Summary`](https://github.com/GerMP21/Omnisnap/blob/main/internal/schema/summary.go), and the screenshots, referenced by their relative paths in the bundle (never inlined: bundles reach hundreds of MB).
+- **Out:** `<bundle>/report.html`, written atomically ([`Write`](https://github.com/GerMP21/Omnisnap/blob/main/internal/viewer/viewer.go)). `omnisnap report <bundle>` re-renders it from `summary.json`.
 
 ## How it works
 
-[`Render`](https://github.com/GerMP21/Omnisnap/blob/0259ece50e0a6e652d2e5d8136bd2953171b0c38/internal/viewer/viewer.go#L30) fills [`template.html`](https://github.com/GerMP21/Omnisnap/blob/0259ece50e0a6e652d2e5d8136bd2953171b0c38/internal/viewer/template.html) with three embedded files: [`style.css`](https://github.com/GerMP21/Omnisnap/blob/0259ece50e0a6e652d2e5d8136bd2953171b0c38/internal/viewer/style.css), the summary as a JSON **data island**, and [`app.js`](https://github.com/GerMP21/Omnisnap/blob/0259ece50e0a6e652d2e5d8136bd2953171b0c38/internal/viewer/app.js). `encoding/json` escapes `<`, `>` and `&`, so no page text can close the script tag, and `app.js` inserts every string with `textContent`; links are only made from `http(s)` URLs, so a page URL can never become a `javascript:` link. There is no framework: plain ES2020.
+[`Render`](https://github.com/GerMP21/Omnisnap/blob/main/internal/viewer/viewer.go) fills [`template.html`](https://github.com/GerMP21/Omnisnap/blob/main/internal/viewer/template.html) with three embedded files: [`style.css`](https://github.com/GerMP21/Omnisnap/blob/main/internal/viewer/style.css), the summary as a JSON **data island**, and [`app.js`](https://github.com/GerMP21/Omnisnap/blob/main/internal/viewer/app.js). `encoding/json` escapes `<`, `>` and `&`, so no page text can close the script tag, and `app.js` inserts every string with `textContent`; links are only made from `http(s)` URLs, so a page URL can never become a `javascript:` link. There is no framework: plain ES2020.
 
 What `app.js` draws:
 
@@ -23,8 +23,8 @@ What `app.js` draws:
 
 ## Tests
 
-- [`viewer_test.go`](https://github.com/GerMP21/Omnisnap/blob/0259ece50e0a6e652d2e5d8136bd2953171b0c38/internal/viewer/viewer_test.go): the data island is escaped, XSS markers render as text, the report is self-contained (no external URL), no inline event handlers, audit findings rendered, a 50-page report's size and speed, a merged report's host selector and groups.
-- [`render_browsers_test.go`](https://github.com/GerMP21/Omnisnap/blob/0259ece50e0a6e652d2e5d8136bd2953171b0c38/internal/viewer/render_browsers_test.go) (`browsers` tag), in Chrome: the report renders, clicking a cause scrolls both panes, the host filter works, a 50-page report stays fast. Fixtures in [`testdata/viewer`](https://github.com/GerMP21/Omnisnap/tree/0259ece50e0a6e652d2e5d8136bd2953171b0c38/testdata/viewer).
+- [`viewer_test.go`](https://github.com/GerMP21/Omnisnap/blob/main/internal/viewer/viewer_test.go): the data island is escaped, XSS markers render as text, the report is self-contained (no external URL), no inline event handlers, audit findings rendered, a 50-page report's size and speed, a merged report's host selector and groups.
+- [`render_browsers_test.go`](https://github.com/GerMP21/Omnisnap/blob/main/internal/viewer/render_browsers_test.go) (`browsers` tag), in Chrome: the report renders, clicking a cause scrolls both panes, the host filter works, a 50-page report stays fast. Fixtures in [`testdata/viewer`](https://github.com/GerMP21/Omnisnap/tree/main/testdata/viewer).
 
 ## Where the code differs from the spec
 
@@ -33,4 +33,8 @@ What `app.js` draws:
 
 ## Spec
 
-[`specs/SPEC-viewer.md`](https://github.com/GerMP21/Omnisnap/blob/0259ece50e0a6e652d2e5d8136bd2953171b0c38/specs/SPEC-viewer.md).
+[`specs/SPEC-viewer.md`](https://github.com/GerMP21/Omnisnap/blob/main/specs/SPEC-viewer.md).
+
+## Source files
+
+- [`internal/viewer/viewer.go`](https://github.com/GerMP21/Omnisnap/blob/main/internal/viewer/viewer.go): `Render` and `Write`
